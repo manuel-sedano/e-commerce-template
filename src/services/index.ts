@@ -13,3 +13,4 @@ export { StoreService, getStoreService } from "./store.service";
 export { NotificationService, getNotificationService } from "./notification.service";
 export { InvoiceService, getInvoiceService } from "./invoice.service";
 export { WishlistService, getWishlistService } from "./wishlist.service";
+export { TaskService, getTaskService } from "./task.service";
