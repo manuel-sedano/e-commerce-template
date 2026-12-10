@@ -34,3 +34,6 @@ export * from "./wishlist";
 
 // Promotion types
 export * from "./promotion";
+
+// Task types
+export * from "./task";
