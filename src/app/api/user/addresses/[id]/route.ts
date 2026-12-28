@@ -66,6 +66,21 @@ interface RouteParams {
   params: Promise<{ id: string }>;
 }
 
+function createErrorResponse(error: unknown) {
+  const appError = isAppError(error) ? error : toAppError(error);
+
+  return NextResponse.json(
+    {
+      success: false,
+      error: {
+        code: appError.code,
+        message: appError.message,
+      },
+    },
+    { status: appError.statusCode }
+  );
+}
+
 export async function GET(request: NextRequest, { params }: RouteParams) {
   try {
     const { id } = await params;
@@ -103,18 +118,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       data: null,
     });
   } catch (error) {
-    const appError = isAppError(error) ? error : toAppError(error);
-
-    return NextResponse.json(
-      {
-        success: false,
-        error: {
-          code: appError.code,
-          message: appError.message,
-        },
-      },
-      { status: appError.statusCode }
-    );
+    return createErrorResponse(error);
   }
 }
 
@@ -179,18 +183,7 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
       data: null,
     });
   } catch (error) {
-    const appError = isAppError(error) ? error : toAppError(error);
-
-    return NextResponse.json(
-      {
-        success: false,
-        error: {
-          code: appError.code,
-          message: appError.message,
-        },
-      },
-      { status: appError.statusCode }
-    );
+    return createErrorResponse(error);
   }
 }
 
@@ -233,17 +226,6 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
       data: { deleted: true },
     });
   } catch (error) {
-    const appError = isAppError(error) ? error : toAppError(error);
-
-    return NextResponse.json(
-      {
-        success: false,
-        error: {
-          code: appError.code,
-          message: appError.message,
-        },
-      },
-      { status: appError.statusCode }
-    );
+    return createErrorResponse(error);
   }
 }
