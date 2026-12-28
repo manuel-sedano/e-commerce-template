@@ -66,6 +66,13 @@ interface RouteParams {
   params: Promise<{ id: string }>;
 }
 
+function createEmptySuccessResponse() {
+  return NextResponse.json({
+    success: true,
+    data: null,
+  });
+}
+
 export async function GET(request: NextRequest, { params }: RouteParams) {
   try {
     const { id } = await params;
@@ -98,10 +105,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     }
 
     // In production, fetch from API
-    return NextResponse.json({
-      success: true,
-      data: null,
-    });
+    return createEmptySuccessResponse();
   } catch (error) {
     const appError = isAppError(error) ? error : toAppError(error);
 
@@ -174,10 +178,7 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
     }
 
     // In production, update via API
-    return NextResponse.json({
-      success: true,
-      data: null,
-    });
+    return createEmptySuccessResponse();
   } catch (error) {
     const appError = isAppError(error) ? error : toAppError(error);
 
